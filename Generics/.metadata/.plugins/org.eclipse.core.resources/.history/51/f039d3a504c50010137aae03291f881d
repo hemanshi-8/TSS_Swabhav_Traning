@@ -1,0 +1,31 @@
+package com.tss.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.tss.config.AppConfig;
+import com.tss.service.EmailService;
+import com.tss.service.PaymentService;
+import com.tss.service.NotificationService;
+
+@RestController
+public class UserController {
+
+    @GetMapping("/pay")
+    public String pay() {
+        PaymentService service = AppConfig.create(PaymentService.class);
+        return service.processPayment();
+    }
+
+    @GetMapping("/email")
+    public String email() {
+        EmailService service = AppConfig.create(EmailService.class);
+        return service.sendEmail();
+    }
+
+    @GetMapping("/notify")
+    public String notifyUser() {
+        NotificationService service = AppConfig.create(NotificationService.class);
+        return service.notifyUser();
+    }
+}

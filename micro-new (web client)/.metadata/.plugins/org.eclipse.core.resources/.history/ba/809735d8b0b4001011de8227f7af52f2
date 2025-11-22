@@ -1,0 +1,75 @@
+package com.tss.department_service.service;
+
+import java.util.Arrays;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import com.tss.department_service.dto.DepartmentEmployeesResponseDTO;
+import com.tss.department_service.dto.DepartmentRequestDTO;
+import com.tss.department_service.dto.DepartmentResponseDTO;
+import com.tss.department_service.dto.EmployeeDTO;
+import com.tss.department_service.entity.Department;
+import com.tss.department_service.repository.DepartmentRepository;
+
+@Service
+public class DepartmentService {
+
+    private final DepartmentRepository repo;
+    private final WebClient webClient;
+
+//    public DepartmentService(DepartmentRepository repo) {
+//        this.repo = repo;
+//    }
+
+    // ---------------- Existing Save Department ----------------
+    public DepartmentResponseDTO save(DepartmentRequestDTO requestDTO) {
+
+        Department department = new Department();
+        department.setDeptName(requestDTO.getDeptName());
+
+        department = repo.save(department);
+
+        DepartmentResponseDTO response = new DepartmentResponseDTO();
+        response.setDeptId(department.getDeptId());
+        response.setDeptName(department.getDeptName());
+        return response;
+    }
+
+    // ---------------- Existing Get Department by ID ----------------
+    public DepartmentResponseDTO getById(Long id) {
+        Department dept = repo.findById(id).orElseThrow();
+
+        DepartmentResponseDTO response = new DepartmentResponseDTO();
+        response.setDeptId(dept.getDeptId());
+        response.setDeptName(dept.getDeptName());
+        return response;
+    }
+    
+    // ---------------- New: Get All Employees of a Department ----------------
+    public DepartmentEmployeesResponseDTO getEmployeesByDepartmentId(Long deptId) {
+
+        // Step 1: Find Department
+        Department dept = repo.findById(deptId)
+                .orElseThrow(() -> new RuntimeException("Department not found with ID: " + deptId));
+
+        // Step 2: Call employee service to get employees of this department
+        // Example endpoint: http://localhost:8083/employees/by-department/{deptId}
+        List<EmployeeDTO> employees = Arrays.asList(
+                webClient.get()
+                        .uri("http://localhost:8083/employees/by-department/" + deptId)
+                        .retrieve()
+                        .bodyToMono(EmployeeDTO[].class)
+                        .block()
+        );
+
+        // Step 3: Prepare Response DTO
+        DepartmentEmployeesResponseDTO response = new DepartmentEmployeesResponseDTO();
+        response.setDeptId(dept.getDeptId());
+        response.setDeptName(dept.getDeptName());
+        response.setEmployees(employees);
+
+        return response;
+    }
+}

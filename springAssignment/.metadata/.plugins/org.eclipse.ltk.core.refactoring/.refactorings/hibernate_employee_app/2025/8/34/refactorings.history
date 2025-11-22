@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.tss.hibernateDemo.dao.Employee&apos; to &apos;EmployeeDao&apos;&#x0D;&#x0A;- Original project: &apos;hibernate_employee_app&apos;&#x0D;&#x0A;- Original element: &apos;com.tss.hibernateDemo.dao.Employee&apos;&#x0D;&#x0A;- Renamed element: &apos;com.tss.hibernateDemo.dao.EmployeeDao&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;Employee&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.tss.hibernateDemo.dao{Employee.java[Employee" matchStrategy="1" name="EmployeeDao" qualified="false" references="true" similarDeclarations="false" stamp="1755774458620" textual="false" version="1.0"/>
+</session>

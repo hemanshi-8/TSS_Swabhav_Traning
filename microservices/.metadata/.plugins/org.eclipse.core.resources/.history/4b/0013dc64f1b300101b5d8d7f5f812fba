@@ -1,0 +1,5 @@
+package com.tss.employee_config;
+
+public class AppConfig {
+
+}

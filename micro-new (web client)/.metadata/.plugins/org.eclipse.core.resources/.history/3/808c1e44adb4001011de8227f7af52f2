@@ -1,0 +1,94 @@
+package com.tss.employee_service.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import com.tss.employee_service.dto.DepartmentDto;
+import com.tss.employee_service.dto.EmployeeApiResponse;
+import com.tss.employee_service.dto.EmployeeRequestDTO;
+import com.tss.employee_service.dto.EmployeeResponseDTO;
+import com.tss.employee_service.entity.Employee;
+import com.tss.employee_service.repository.EmployeeRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class EmployeeService {
+
+    private final EmployeeRepository repo;
+
+//    private final RestTemplate restTemplate;
+
+    private final WebClient webClient;
+    public EmployeeResponseDTO addEmployee(EmployeeRequestDTO requestDTO) {
+        Employee employee = new Employee();
+        employee.setName(requestDTO.getName());
+        employee.setSalary(requestDTO.getSalary());
+
+        employee = repo.save(employee);
+
+        EmployeeResponseDTO response = new EmployeeResponseDTO();
+        response.setEmployeeId(employee.getEmployeeId());
+        response.setName(employee.getName());
+        response.setSalary(employee.getSalary());
+        return response;
+    }
+
+//    public EmployeeApiResponse getEmployeeById(long id) {
+//        // Step 1: Find employee
+//        Employee employee = repo.findById(id)
+//                .orElseThrow(() -> new RuntimeException("Employee not found with ID: " + id));
+//        
+//        // Step 2: Call department service (port 8082)
+//        ResponseEntity<DepartmentDto> departmentResponse = restTemplate.getForEntity(
+//                "http://localhost:8084/deptservice/departments/" + employee.getDeptId(),
+//                DepartmentDto.class
+//        );
+//
+//        // Step 3: Build combined response
+//        EmployeeApiResponse response = new EmployeeApiResponse();
+//        response.setEmployee(mapToResponseDto(employee));
+//        response.setDepartment(departmentResponse.getBody());
+//        
+//        return response;
+//    }
+    
+    public EmployeeApiResponse getEmployeeById(long id) {
+        Employee employee = repo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Employee not found with ID: " + id));
+
+        DepartmentDto department = webClient.get()
+                .uri("http://localhost:8084/deptservice/departments/" + employee.getDeptId())
+                .retrieve()
+                .bodyToMono(DepartmentDto.class)
+                .block();
+
+        EmployeeApiResponse response = new EmployeeApiResponse();
+        response.setEmployee(mapToResponseDto(employee));
+        response.setDepartment(department);
+
+        return response;
+    }
+    
+    private EmployeeResponseDTO mapToResponseDto(Employee employee) {
+        return new EmployeeResponseDTO(
+                employee.getEmployeeId(),
+                employee.getName(),
+                employee.getSalary()
+        );
+    }
+
+    public List<EmployeeResponseDTO> getAllEmployees() {
+        return repo.findAll().stream().map(emp -> {
+            EmployeeResponseDTO dto = new EmployeeResponseDTO();
+            dto.setEmployeeId(emp.getEmployeeId());
+            dto.setName(emp.getName());
+            dto.setSalary(emp.getSalary());
+            return dto;
+        }).collect(Collectors.toList());
+    }
+}

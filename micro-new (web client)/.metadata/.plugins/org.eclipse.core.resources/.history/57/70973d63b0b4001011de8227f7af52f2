@@ -1,0 +1,39 @@
+package com.tss.department_service.service;
+
+import com.tss.department_service.dto.DepartmentRequestDTO;
+import com.tss.department_service.dto.DepartmentResponseDTO;
+import com.tss.department_service.entity.Department;
+import com.tss.department_service.repository.DepartmentRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class DepartmentService {
+
+    private final DepartmentRepository repo;
+
+    public DepartmentService(DepartmentRepository repo) {
+        this.repo = repo;
+    }
+
+    public DepartmentResponseDTO save(DepartmentRequestDTO requestDTO) {
+
+        Department department = new Department();
+        department.setDeptName(requestDTO.getDeptName());
+
+        department = repo.save(department);
+
+        DepartmentResponseDTO response = new DepartmentResponseDTO();
+        response.setDeptId(department.getDeptId());
+        response.setDeptName(department.getDeptName());
+        return response;
+    }
+
+    public DepartmentResponseDTO getById(Long id) {
+        Department dept = repo.findById(id).orElseThrow();
+
+        DepartmentResponseDTO response = new DepartmentResponseDTO();
+        response.setDeptId(dept.getDeptId());
+        response.setDeptName(dept.getDeptName());
+        return response;
+    }
+}

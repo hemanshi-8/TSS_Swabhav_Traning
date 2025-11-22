@@ -1,0 +1,11 @@
+package com.tss.service;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class PaymentService {
+
+    public String processPayment() {
+        return "Payment Success!";
+    }
+}

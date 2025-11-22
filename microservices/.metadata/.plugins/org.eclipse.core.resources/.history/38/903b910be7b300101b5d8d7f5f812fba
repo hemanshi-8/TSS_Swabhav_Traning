@@ -1,0 +1,5 @@
+package com.tss.employee_repository;
+
+public class EmployeeRepository {
+
+}

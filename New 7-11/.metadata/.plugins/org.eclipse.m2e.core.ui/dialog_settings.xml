@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\kafka-demo"/>
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\config-server"/>
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\api-gateway"/>
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\service-registry"/>
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\Security"/>
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\employee-service"/>
+			<item value="C:\Users\hemanshi.chotaliya\Desktop\TSS\New 7-11\department-service"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenCheckoutLocationPage">
+		<list key="scmUrl">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

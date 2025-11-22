@@ -1,0 +1,464 @@
+package com.tss.bankBackened.service;
+
+import com.tss.bankBackened.dto.DepositRequest;
+import com.tss.bankBackened.dto.TransactionResponse;
+import com.tss.bankBackened.dto.TransferRequest;
+import com.tss.bankBackened.dto.WithdrawalRequest;
+import com.tss.bankBackened.entity.Account;
+import com.tss.bankBackened.entity.CustomerDetails;
+import com.tss.bankBackened.entity.Transaction;
+import com.tss.bankBackened.entity.User;
+import com.tss.bankBackened.enums.AccountStatus;
+import com.tss.bankBackened.enums.TransactionStatus;
+import com.tss.bankBackened.enums.TransactionType;
+import com.tss.bankBackened.repository.AccountRepository;
+import com.tss.bankBackened.repository.CustomerDetailsRepository;
+import com.tss.bankBackened.repository.TransactionRepository;
+import com.tss.bankBackened.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+
+@Service
+public class TransactionServiceImpl implements ITransactionService {
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+    
+    @Autowired
+    private AccountRepository accountRepository;
+    
+    @Autowired
+    private UserRepository userRepository;
+    
+    @Autowired
+    private CustomerDetailsRepository customerDetailsRepository;
+    
+    @Autowired
+    private IEmailService emailService;
+
+    @Override
+    @Transactional
+    public TransactionResponse deposit(DepositRequest depositRequest, String username) {
+        // Get user and validate ownership
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+        
+        CustomerDetails customer = customerDetailsRepository.findByUser(user)
+                .orElseThrow(() -> new RuntimeException("Customer details not found"));
+        
+        // Get and validate account
+        Account account = accountRepository.findByAccountNumber(depositRequest.getAccountNumber())
+                .orElseThrow(() -> new RuntimeException("Account not found: " + depositRequest.getAccountNumber()));
+        
+        // Validate account ownership
+        if (!account.getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            throw new RuntimeException("You can only deposit to your own accounts");
+        }
+        
+        // Validate account status
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new RuntimeException("Account is not active. Current status: " + account.getStatus());
+        }
+        
+        // Create transaction record
+        Transaction transaction = new Transaction();
+        transaction.setToAccount(account);
+        transaction.setTransactionType(TransactionType.DEPOSIT);
+        transaction.setAmount(depositRequest.getAmount());
+        transaction.setDescription(depositRequest.getDescription() != null ? 
+                                 depositRequest.getDescription() : "Cash Deposit");
+        transaction.setTransactionDate(LocalDateTime.now());
+        transaction.setStatus(TransactionStatus.COMPLETED);
+        transaction.setReferenceNumber(generateTransactionReference());
+        transaction.setCreatedBy(user);
+        transaction.setNetAmount(depositRequest.getAmount());
+        transaction.setFeeAmount(0.0);
+        
+        // Update account balance and available balance
+        account.setBalance(account.getBalance() + depositRequest.getAmount());
+        account.setAvailableBalance(account.getBalance() - account.getMinimumBalance());
+        transaction.setRunningBalance(account.getBalance());
+        
+        // Save transaction and update account
+        transactionRepository.save(transaction);
+        accountRepository.save(account);
+        
+        // Send transaction notification email
+        try {
+            emailService.sendTransactionNotification(user, transaction, "Deposit");
+        } catch (Exception e) {
+            System.err.println("Failed to send deposit notification email: " + e.getMessage());
+        }
+        
+        return mapToTransactionResponse(transaction, "Deposit successful");
+    }
+
+    @Override
+    @Transactional
+    public TransactionResponse withdraw(WithdrawalRequest withdrawalRequest, String username) {
+        // Get user and validate ownership
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+        
+        CustomerDetails customer = customerDetailsRepository.findByUser(user)
+                .orElseThrow(() -> new RuntimeException("Customer details not found"));
+        
+        // Get and validate account
+        Account account = accountRepository.findByAccountNumber(withdrawalRequest.getAccountNumber())
+                .orElseThrow(() -> new RuntimeException("Account not found: " + withdrawalRequest.getAccountNumber()));
+        
+        // Validate account ownership
+        if (!account.getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            throw new RuntimeException("You can only withdraw from your own accounts");
+        }
+        
+        // Validate account status
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new RuntimeException("Account is not active. Current status: " + account.getStatus());
+        }
+        
+        // Validate sufficient balance
+        if (account.getBalance() < withdrawalRequest.getAmount()) {
+            throw new RuntimeException("Insufficient balance. Available balance: ₹" + account.getBalance());
+        }
+        
+        // Validate minimum balance requirement
+        Double balanceAfterWithdrawal = account.getBalance() - withdrawalRequest.getAmount();
+        if (balanceAfterWithdrawal < account.getMinimumBalance()) {
+            throw new RuntimeException("Withdrawal would violate minimum balance requirement of ₹" + 
+                                     account.getMinimumBalance() + ". Available for withdrawal: ₹" + 
+                                     (account.getBalance() - account.getMinimumBalance()));
+        }
+        
+        // Create transaction record
+        Transaction transaction = new Transaction();
+        transaction.setFromAccount(account);
+        transaction.setTransactionType(TransactionType.WITHDRAWAL);
+        transaction.setAmount(withdrawalRequest.getAmount());
+        transaction.setDescription(withdrawalRequest.getDescription() != null ? 
+                                 withdrawalRequest.getDescription() : "Cash Withdrawal");
+        transaction.setTransactionDate(LocalDateTime.now());
+        transaction.setStatus(TransactionStatus.COMPLETED);
+        transaction.setReferenceNumber(generateTransactionReference());
+        transaction.setCreatedBy(user);
+        transaction.setNetAmount(withdrawalRequest.getAmount());
+        transaction.setFeeAmount(0.0);
+        
+        // Update account balance and available balance
+        Double newBalance = account.getBalance() - withdrawalRequest.getAmount();
+        account.setBalance(newBalance);
+        account.setAvailableBalance(newBalance - account.getMinimumBalance());
+        account.setTotalDebits(account.getTotalDebits() + withdrawalRequest.getAmount());
+        
+        transaction.setRunningBalance(newBalance);
+        
+        // Save transaction and account
+        Transaction savedTransaction = transactionRepository.save(transaction);
+        accountRepository.save(account);
+        
+        // Send transaction notification email
+        try {
+            emailService.sendTransactionNotification(user, savedTransaction, "Withdrawal");
+        } catch (Exception e) {
+            System.err.println("Failed to send withdrawal notification email: " + e.getMessage());
+        }
+        
+        return mapToTransactionResponse(savedTransaction, "Withdrawal successful");
+    }
+
+    @Override
+    public List<TransactionResponse> getTransactionHistory(String accountNumber, String username) {
+        // Get user and validate ownership
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+        
+        CustomerDetails customer = customerDetailsRepository.findByUser(user)
+                .orElseThrow(() -> new RuntimeException("Customer details not found"));
+        
+        // Get and validate account
+        Account account = accountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(() -> new RuntimeException("Account not found: " + accountNumber));
+        
+        // Validate account ownership
+        if (!account.getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            throw new RuntimeException("You can only view your own account transactions");
+        }
+        
+        // Get transactions
+        List<Transaction> transactions = transactionRepository.findByAccountOrderByTransactionDateDesc(account);
+        
+        return transactions.stream()
+                .map(transaction -> mapToTransactionResponse(transaction, null))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public TransactionResponse getTransactionByReference(String referenceNumber, String username) {
+        // Get user
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+        
+        CustomerDetails customer = customerDetailsRepository.findByUser(user)
+                .orElseThrow(() -> new RuntimeException("Customer details not found"));
+        
+        // Get transaction
+        Transaction transaction = transactionRepository.findByReferenceNumber(referenceNumber)
+                .orElseThrow(() -> new RuntimeException("Transaction not found: " + referenceNumber));
+        
+        // Validate ownership (user must own either from or to account)
+        boolean isOwner = false;
+        if (transaction.getFromAccount() != null && 
+            transaction.getFromAccount().getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            isOwner = true;
+        }
+        if (transaction.getToAccount() != null && 
+            transaction.getToAccount().getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            isOwner = true;
+        }
+        
+        if (!isOwner) {
+            throw new RuntimeException("You can only view your own transactions");
+        }
+        
+        return mapToTransactionResponse(transaction, null);
+    }
+
+    @Override
+    @Transactional
+    public TransactionResponse transfer(TransferRequest transferRequest, String username) {
+        // Validate same account transfer
+        if (transferRequest.getFromAccountNumber().equals(transferRequest.getToAccountNumber())) {
+            throw new RuntimeException("Cannot transfer to the same account");
+        }
+        
+        // Get user and validate
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+        
+        CustomerDetails customer = customerDetailsRepository.findByUser(user)
+                .orElseThrow(() -> new RuntimeException("Customer details not found"));
+        
+        // Get and validate FROM account
+        Account fromAccount = accountRepository.findByAccountNumber(transferRequest.getFromAccountNumber())
+                .orElseThrow(() -> new RuntimeException("Source account not found: " + transferRequest.getFromAccountNumber()));
+        
+        // Validate FROM account ownership
+        if (!fromAccount.getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            throw new RuntimeException("You can only transfer from your own accounts");
+        }
+        
+        // Validate FROM account status
+        if (fromAccount.getStatus() != AccountStatus.ACTIVE) {
+            throw new RuntimeException("Source account is not active. Current status: " + fromAccount.getStatus());
+        }
+        
+        // Get and validate TO account
+        Account toAccount = accountRepository.findByAccountNumber(transferRequest.getToAccountNumber())
+                .orElseThrow(() -> new RuntimeException("Destination account not found: " + transferRequest.getToAccountNumber()));
+        
+        // Validate TO account status
+        if (toAccount.getStatus() != AccountStatus.ACTIVE) {
+            throw new RuntimeException("Destination account is not active. Current status: " + toAccount.getStatus());
+        }
+        
+        // Validate sufficient balance
+        if (fromAccount.getBalance() < transferRequest.getAmount()) {
+            throw new RuntimeException("Insufficient balance. Available balance: ₹" + fromAccount.getBalance());
+        }
+        
+        // Validate minimum balance requirement for FROM account
+        Double balanceAfterTransfer = fromAccount.getBalance() - transferRequest.getAmount();
+        if (balanceAfterTransfer < fromAccount.getMinimumBalance()) {
+            throw new RuntimeException("Transfer would violate minimum balance requirement of ₹" + 
+                                     fromAccount.getMinimumBalance() + ". Available for transfer: ₹" + 
+                                     (fromAccount.getBalance() - fromAccount.getMinimumBalance()));
+        }
+        
+        // Generate unique reference number for the transfer
+        String transferReference = generateTransactionReference();
+        
+        // Create single TRANSFER transaction
+        Transaction transferTransaction = new Transaction();
+        transferTransaction.setFromAccount(fromAccount);
+        transferTransaction.setToAccount(toAccount);
+        transferTransaction.setTransactionType(TransactionType.TRANSFER);
+        transferTransaction.setAmount(transferRequest.getAmount());
+        transferTransaction.setDescription(transferRequest.getDescription() != null ? 
+                                         transferRequest.getDescription() : "Money Transfer");
+        transferTransaction.setTransactionDate(LocalDateTime.now());
+        transferTransaction.setStatus(TransactionStatus.COMPLETED);
+        transferTransaction.setReferenceNumber(transferReference);
+        transferTransaction.setCreatedBy(user);
+        transferTransaction.setNetAmount(transferRequest.getAmount()); // Transfer amount
+        
+        // Update both account balances and available balances
+        fromAccount.setBalance(fromAccount.getBalance() - transferRequest.getAmount());
+        fromAccount.setAvailableBalance(fromAccount.getBalance() - fromAccount.getMinimumBalance());
+        
+        toAccount.setBalance(toAccount.getBalance() + transferRequest.getAmount());
+        toAccount.setAvailableBalance(toAccount.getBalance() - toAccount.getMinimumBalance());
+        
+        // Set running balance to the FROM account's new balance (from user's perspective)
+        transferTransaction.setRunningBalance(fromAccount.getBalance());
+        
+        // Save single transaction and update both accounts
+        transactionRepository.save(transferTransaction);
+        accountRepository.save(fromAccount);
+        accountRepository.save(toAccount);
+        
+        // Send transaction notification email
+        try {
+            emailService.sendTransactionNotification(user, transferTransaction, "Transfer");
+        } catch (Exception e) {
+            System.err.println("Failed to send transfer notification email: " + e.getMessage());
+        }
+        
+        // Return the transfer transaction response
+        return mapToTransactionResponse(transferTransaction, 
+                "Transfer successful. Amount ₹" + transferRequest.getAmount() + 
+                " transferred from " + transferRequest.getFromAccountNumber() + 
+                " to " + transferRequest.getToAccountNumber());
+    }
+
+    @Override
+    @Transactional
+    public TransactionResponse selfTransfer(TransferRequest transferRequest, String username) {
+        // Validate same account transfer
+        if (transferRequest.getFromAccountNumber().equals(transferRequest.getToAccountNumber())) {
+            throw new RuntimeException("Cannot transfer to the same account");
+        }
+        
+        // Get user and validate
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
+        
+        CustomerDetails customer = customerDetailsRepository.findByUser(user)
+                .orElseThrow(() -> new RuntimeException("Customer details not found"));
+        
+        // Get and validate FROM account
+        Account fromAccount = accountRepository.findByAccountNumber(transferRequest.getFromAccountNumber())
+                .orElseThrow(() -> new RuntimeException("Source account not found: " + transferRequest.getFromAccountNumber()));
+        
+        // Validate FROM account ownership
+        if (!fromAccount.getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            throw new RuntimeException("You can only transfer from your own accounts");
+        }
+        
+        // Get and validate TO account
+        Account toAccount = accountRepository.findByAccountNumber(transferRequest.getToAccountNumber())
+                .orElseThrow(() -> new RuntimeException("Destination account not found: " + transferRequest.getToAccountNumber()));
+        
+        // Validate TO account ownership - MUST belong to the same customer for self-transfer
+        if (!toAccount.getCustomer().getCustomerId().equals(customer.getCustomerId())) {
+            throw new RuntimeException("Self-transfer is only allowed between your own accounts");
+        }
+        
+        // Validate both accounts are ACTIVE
+        if (fromAccount.getStatus() != AccountStatus.ACTIVE) {
+            throw new RuntimeException("Source account is not active. Current status: " + fromAccount.getStatus());
+        }
+        
+        if (toAccount.getStatus() != AccountStatus.ACTIVE) {
+            throw new RuntimeException("Destination account is not active. Current status: " + toAccount.getStatus());
+        }
+        
+        // Validate sufficient balance
+        if (fromAccount.getBalance() < transferRequest.getAmount()) {
+            throw new RuntimeException("Insufficient balance. Available balance: ₹" + fromAccount.getBalance());
+        }
+        
+        // Validate minimum balance requirement for FROM account
+        Double balanceAfterTransfer = fromAccount.getBalance() - transferRequest.getAmount();
+        if (balanceAfterTransfer < fromAccount.getMinimumBalance()) {
+            throw new RuntimeException("Transfer would violate minimum balance requirement of ₹" + 
+                                     fromAccount.getMinimumBalance() + ". Available for transfer: ₹" + 
+                                     (fromAccount.getBalance() - fromAccount.getMinimumBalance()));
+        }
+        
+        // Generate unique reference number for the self-transfer
+        String transferReference = generateTransactionReference();
+        
+        // Create single TRANSFER transaction for self-transfer
+        Transaction selfTransferTransaction = new Transaction();
+        selfTransferTransaction.setFromAccount(fromAccount);
+        selfTransferTransaction.setToAccount(toAccount);
+        selfTransferTransaction.setTransactionType(TransactionType.TRANSFER);
+        selfTransferTransaction.setAmount(transferRequest.getAmount());
+        selfTransferTransaction.setDescription(transferRequest.getDescription() != null ? 
+                                             transferRequest.getDescription() : "Self Transfer Between Own Accounts");
+        selfTransferTransaction.setTransactionDate(LocalDateTime.now());
+        selfTransferTransaction.setStatus(TransactionStatus.COMPLETED);
+        selfTransferTransaction.setReferenceNumber(transferReference);
+        selfTransferTransaction.setCreatedBy(user);
+        selfTransferTransaction.setNetAmount(transferRequest.getAmount());
+        
+        // Update both account balances and available balances
+        fromAccount.setBalance(fromAccount.getBalance() - transferRequest.getAmount());
+        fromAccount.setAvailableBalance(fromAccount.getBalance() - fromAccount.getMinimumBalance());
+        fromAccount.setTotalDebits(fromAccount.getTotalDebits() + transferRequest.getAmount());
+        
+        toAccount.setBalance(toAccount.getBalance() + transferRequest.getAmount());
+        toAccount.setAvailableBalance(toAccount.getBalance() - toAccount.getMinimumBalance());
+        toAccount.setTotalCredits(toAccount.getTotalCredits() + transferRequest.getAmount());
+        
+        // Set running balance to the FROM account's new balance (from user's perspective)
+        selfTransferTransaction.setRunningBalance(fromAccount.getBalance());
+        
+        // Save transaction and update both accounts
+        transactionRepository.save(selfTransferTransaction);
+        accountRepository.save(fromAccount);
+        accountRepository.save(toAccount);
+        
+        // Send transaction notification email
+        try {
+            emailService.sendTransactionNotification(user, selfTransferTransaction, "Self Transfer");
+        } catch (Exception e) {
+            System.err.println("Failed to send self-transfer notification email: " + e.getMessage());
+        }
+        
+        // Return the self-transfer transaction response
+        return mapToTransactionResponse(selfTransferTransaction, 
+                "Self-transfer successful. Amount ₹" + transferRequest.getAmount() + 
+                " transferred from " + transferRequest.getFromAccountNumber() + 
+                " to " + transferRequest.getToAccountNumber());
+    }
+
+    private String generateTransactionReference() {
+        String referenceNumber;
+        do {
+            // Generate TXN + 10 digits
+            long timestamp = System.currentTimeMillis();
+            String timeStr = String.valueOf(timestamp % 10000000000L);
+            referenceNumber = "TXN" + String.format("%010d", Long.parseLong(timeStr));
+        } while (transactionRepository.existsByReferenceNumber(referenceNumber));
+        return referenceNumber;
+    }
+
+    private TransactionResponse mapToTransactionResponse(Transaction transaction, String message) {
+        TransactionResponse response = new TransactionResponse();
+        response.setTransactionId(transaction.getTransactionId());
+        response.setReferenceNumber(transaction.getReferenceNumber());
+        response.setTransactionType(transaction.getTransactionType());
+        response.setAmount(transaction.getAmount());
+        response.setDescription(transaction.getDescription());
+        response.setTransactionDate(transaction.getTransactionDate());
+        response.setStatus(transaction.getStatus());
+        response.setRunningBalance(transaction.getRunningBalance());
+        response.setMessage(message);
+        
+        if (transaction.getFromAccount() != null) {
+            response.setFromAccountNumber(transaction.getFromAccount().getAccountNumber());
+        }
+        if (transaction.getToAccount() != null) {
+            response.setToAccountNumber(transaction.getToAccount().getAccountNumber());
+        }
+        
+        return response;
+    }
+}

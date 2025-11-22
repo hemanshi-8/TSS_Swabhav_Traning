@@ -1,0 +1,32 @@
+package com.tss.factory;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Component;
+
+import com.tss.config.AppConfig;
+import com.tss.strategy.PaymentStrategy;
+
+@Component
+public class PaymentStrategyFactory {
+
+    private final Map<String, PaymentStrategy> strategyMap = new HashMap<>();
+
+    public PaymentStrategyFactory() {
+
+        ApplicationContext context = AppConfig.create(ApplicationContext.class);
+
+        // Load all PaymentStrategy beans dynamically
+        Map<String, PaymentStrategy> beans = context.getBeansOfType(PaymentStrategy.class);
+
+        for (PaymentStrategy strategy : beans.values()) {
+            strategyMap.put(strategy.getType(), strategy);
+        }
+    }
+
+    public PaymentStrategy get(String type) {
+        return strategyMap.get(type.toLowerCase());
+    }
+}

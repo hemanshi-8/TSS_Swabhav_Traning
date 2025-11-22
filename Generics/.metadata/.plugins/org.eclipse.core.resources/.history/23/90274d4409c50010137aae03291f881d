@@ -1,0 +1,28 @@
+package com.tss.config;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Component
+public class ServiceResolver implements ApplicationContextAware {
+
+    private static ApplicationContext context;
+
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) {
+        context = applicationContext;
+    }
+
+    // Fetch specific implementation by name
+    public static <T> T get(Class<T> type, String qualifier) {
+        return context.getBean(qualifier, type);
+    }
+
+    // Fetch all implementations
+    public static <T> Map<String, T> getAll(Class<T> type) {
+        return context.getBeansOfType(type);
+    }
+}

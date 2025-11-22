@@ -1,0 +1,5 @@
+package com.tss.department_service.config;
+
+public class AppConfig {
+
+}

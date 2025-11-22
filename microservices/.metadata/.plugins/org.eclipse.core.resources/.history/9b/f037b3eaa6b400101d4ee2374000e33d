@@ -1,0 +1,76 @@
+package com.tss.employee_service.impl;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.tss.employee_dto.DepartmentDto;
+import com.tss.employee_dto.EmployeeBasicDto;
+import com.tss.employee_dto.EmployeeRequestDto;
+import com.tss.employee_dto.EmployeeResponseAPI;
+import com.tss.employee_entity.Employee;
+import com.tss.employee_repository.EmployeeRepository;
+import com.tss.employee_service.EmployeeService;
+
+@Service
+public class EmployeeServiceImpl implements EmployeeService {
+
+
+    @Autowired
+    private EmployeeRepository employeeRepository;
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    @Autowired
+    private ModelMapper modelMapper;
+
+ // Base URL of Department microservice
+    private static final String DEPARTMENT_SERVICE_URL = "http://localhost:8081/departments/";
+    
+    @Override
+    public List<EmployeeResponseAPI> getAllEmployees() {
+        List<Employee> employees = employeeRepository.findAll();
+        return employees.stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public EmployeeResponseAPI getEmployeeById(Long id) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Employee not found with ID: " + id));
+
+        return mapToResponse(employee);
+    }
+
+    @Override
+    public EmployeeResponseAPI createEmployee(EmployeeRequestDto requestDto) {
+        Employee employee = modelMapper.map(requestDto, Employee.class);
+        Employee saved = employeeRepository.save(employee);
+        return mapToResponse(saved);
+    }
+
+    // Helper method to map Employee -> EmployeeResponseAPI
+    private EmployeeResponseAPI mapToResponse(Employee employee) {
+        // Map employee basic details
+        EmployeeBasicDto employeeDto = modelMapper.map(employee, EmployeeBasicDto.class);
+
+        // Fetch department from department microservice
+        String url = DEPARTMENT_SERVICE_URL + employee.getDepartmentId();
+        ResponseEntity<DepartmentDto> response = restTemplate.getForEntity(url, DepartmentDto.class);
+        DepartmentDto departmentDto = response.getBody();
+
+        // Combine both into EmployeeResponseAPI
+        EmployeeResponseAPI result = new EmployeeResponseAPI();
+        result.setEmployee(employeeDto);
+        result.setDepartment(departmentDto);
+        return result;
+    }
+    
+}

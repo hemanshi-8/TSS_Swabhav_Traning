@@ -1,0 +1,18 @@
+package com.tss.service;
+
+import org.springframework.stereotype.Component;
+import com.tss.strategy.PaymentStrategy;
+
+@Component
+public class UPIPaymentService implements PaymentStrategy {
+
+    @Override
+    public String pay() {
+        return "Payment done using UPI";
+    }
+
+    @Override
+    public String getType() {
+        return "upi";
+    }
+}

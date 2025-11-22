@@ -1,0 +1,18 @@
+package com.tss.service;
+
+import org.springframework.stereotype.Component;
+import com.tss.strategy.PaymentStrategy;
+
+@Component
+public class WalletPaymentService implements PaymentStrategy {
+
+    @Override
+    public String pay() {
+        return "Payment done using WALLET";
+    }
+
+    @Override
+    public String getType() {
+        return "wallet";
+    }
+}

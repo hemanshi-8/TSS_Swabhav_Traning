@@ -1,0 +1,6 @@
+package com.tss.strategy;
+
+public interface PaymentStrategy {
+    String pay();
+    String getType();   // important for identifying strategy
+}

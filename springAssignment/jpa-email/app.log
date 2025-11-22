@@ -1,0 +1,212 @@
+2025-09-05T14:50:32.049+05:30  INFO 25444 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Starting JpaEmailApplication using Java 21.0.7 with PID 25444 (C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email\target\classes started by hemanshi.chotaliya in C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email)
+2025-09-05T14:50:32.070+05:30  INFO 25444 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-09-05T14:50:32.189+05:30  INFO 25444 --- [jpa-email] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-05T14:50:32.190+05:30  INFO 25444 --- [jpa-email] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-05T14:50:33.688+05:30  INFO 25444 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-05T14:50:33.771+05:30  INFO 25444 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 1 JPA repository interface.
+2025-09-05T14:50:34.738+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-09-05T14:50:34.773+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-05T14:50:34.774+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-05T14:50:34.847+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-05T14:50:34.848+05:30  INFO 25444 --- [jpa-email] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2656 ms
+2025-09-05T14:50:35.210+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-05T14:50:35.355+05:30  INFO 25444 --- [jpa-email] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-05T14:50:35.464+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-05T14:50:36.031+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-05T14:50:36.090+05:30  INFO 25444 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-05T14:50:36.751+05:30  INFO 25444 --- [jpa-email] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6366bb27
+2025-09-05T14:50:36.755+05:30  INFO 25444 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-05T14:50:36.985+05:30  INFO 25444 --- [jpa-email] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.42
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-05T14:50:38.019+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-05T14:50:38.206+05:30  INFO 25444 --- [jpa-email] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T14:50:38.579+05:30  WARN 25444 --- [jpa-email] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-05T14:50:39.247+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-09-05T14:50:39.296+05:30  INFO 25444 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-09-05T14:50:39.309+05:30  INFO 25444 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Started JpaEmailApplication in 7.888 seconds (process running for 8.624)
+2025-09-05T14:59:13.850+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Starting JpaEmailApplication using Java 21.0.7 with PID 10292 (C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email\target\classes started by hemanshi.chotaliya in C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email)
+2025-09-05T14:59:13.859+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-09-05T14:59:13.975+05:30  INFO 10292 --- [jpa-email] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-05T14:59:13.976+05:30  INFO 10292 --- [jpa-email] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-05T14:59:15.164+05:30  INFO 10292 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-05T14:59:15.249+05:30  INFO 10292 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 2 JPA repository interfaces.
+2025-09-05T14:59:16.365+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-09-05T14:59:16.408+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-05T14:59:16.410+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-05T14:59:16.506+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-05T14:59:16.508+05:30  INFO 10292 --- [jpa-email] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2530 ms
+2025-09-05T14:59:16.882+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-05T14:59:16.951+05:30  INFO 10292 --- [jpa-email] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-05T14:59:17.002+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-05T14:59:17.426+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-05T14:59:17.466+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-05T14:59:18.120+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3eb06b66
+2025-09-05T14:59:18.123+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-05T14:59:18.282+05:30  INFO 10292 --- [jpa-email] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.42
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-05T14:59:19.248+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-05T14:59:19.592+05:30  INFO 10292 --- [jpa-email] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T14:59:20.077+05:30  WARN 10292 --- [jpa-email] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-05T14:59:20.640+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-09-05T14:59:20.712+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-09-05T14:59:20.729+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Started JpaEmailApplication in 7.677 seconds (process running for 8.478)
+2025-09-05T15:02:50.095+05:30  INFO 10292 --- [jpa-email] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-05T15:02:50.108+05:30  INFO 10292 --- [jpa-email] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-05T15:02:50.145+05:30  INFO 10292 --- [jpa-email] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 33 ms
+2025-09-05T15:02:50.871+05:30  WARN 10292 --- [jpa-email] [http-nio-8080-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "upload"]
+2025-09-05T15:07:45.734+05:30  INFO 10292 --- [jpa-email] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-09-05T15:07:45.789+05:30  INFO 10292 --- [jpa-email] [Thread-5] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-05T15:07:45.821+05:30  INFO 10292 --- [jpa-email] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-05T15:07:45.844+05:30  INFO 10292 --- [jpa-email] [Thread-5] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:07:45.882+05:30  INFO 10292 --- [jpa-email] [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-05T15:07:45.906+05:30  INFO 10292 --- [jpa-email] [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-05T15:07:46.303+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Starting JpaEmailApplication using Java 21.0.7 with PID 10292 (C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email\target\classes started by hemanshi.chotaliya in C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email)
+2025-09-05T15:07:46.304+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-09-05T15:07:46.745+05:30  INFO 10292 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-05T15:07:46.782+05:30  INFO 10292 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 34 ms. Found 2 JPA repository interfaces.
+2025-09-05T15:07:47.007+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-09-05T15:07:47.009+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-05T15:07:47.011+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-05T15:07:47.101+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-05T15:07:47.103+05:30  INFO 10292 --- [jpa-email] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 789 ms
+2025-09-05T15:07:47.170+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-05T15:07:47.179+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-05T15:07:47.207+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-05T15:07:47.208+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2025-09-05T15:07:47.274+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@d33e3f0
+2025-09-05T15:07:47.275+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2025-09-05T15:07:47.280+05:30  INFO 10292 --- [jpa-email] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 8.0.42
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-05T15:07:47.365+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-05T15:07:47.396+05:30  INFO 10292 --- [jpa-email] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:07:47.504+05:30  WARN 10292 --- [jpa-email] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-05T15:07:47.689+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-09-05T15:07:47.720+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-09-05T15:07:47.728+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Started JpaEmailApplication in 1.527 seconds (process running for 515.472)
+2025-09-05T15:07:47.735+05:30  INFO 10292 --- [jpa-email] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2025-09-05T15:08:36.896+05:30  INFO 10292 --- [jpa-email] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2025-09-05T15:08:36.900+05:30  INFO 10292 --- [jpa-email] [Thread-7] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-05T15:08:36.927+05:30  INFO 10292 --- [jpa-email] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-05T15:08:36.930+05:30  INFO 10292 --- [jpa-email] [Thread-7] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:08:36.931+05:30  INFO 10292 --- [jpa-email] [Thread-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2025-09-05T15:08:36.938+05:30  INFO 10292 --- [jpa-email] [Thread-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2025-09-05T15:08:37.042+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Starting JpaEmailApplication using Java 21.0.7 with PID 10292 (C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email\target\classes started by hemanshi.chotaliya in C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email)
+2025-09-05T15:08:37.043+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-09-05T15:08:37.339+05:30  INFO 10292 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-05T15:08:37.371+05:30  INFO 10292 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 29 ms. Found 2 JPA repository interfaces.
+2025-09-05T15:08:37.566+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-09-05T15:08:37.567+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-05T15:08:37.568+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-05T15:08:37.653+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-05T15:08:37.654+05:30  INFO 10292 --- [jpa-email] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 607 ms
+2025-09-05T15:08:37.738+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-05T15:08:37.744+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-05T15:08:37.757+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-05T15:08:37.758+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2025-09-05T15:08:37.788+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@35832ffb
+2025-09-05T15:08:37.789+05:30  INFO 10292 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2025-09-05T15:08:37.791+05:30  INFO 10292 --- [jpa-email] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 8.0.42
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-05T15:08:37.860+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-05T15:08:37.883+05:30  INFO 10292 --- [jpa-email] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:08:38.005+05:30  WARN 10292 --- [jpa-email] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-05T15:08:38.102+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-09-05T15:08:38.120+05:30  INFO 10292 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-09-05T15:08:38.122+05:30  INFO 10292 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Started JpaEmailApplication in 1.121 seconds (process running for 565.864)
+2025-09-05T15:08:38.125+05:30  INFO 10292 --- [jpa-email] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2025-09-05T15:13:10.736+05:30  INFO 17620 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Starting JpaEmailApplication using Java 21.0.7 with PID 17620 (C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email\target\classes started by hemanshi.chotaliya in C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email)
+2025-09-05T15:13:10.741+05:30  INFO 17620 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-09-05T15:13:10.832+05:30  INFO 17620 --- [jpa-email] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-05T15:13:10.833+05:30  INFO 17620 --- [jpa-email] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-05T15:13:12.155+05:30  INFO 17620 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-05T15:13:12.242+05:30  INFO 17620 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 2 JPA repository interfaces.
+2025-09-05T15:13:13.505+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-09-05T15:13:13.542+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-05T15:13:13.543+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-05T15:13:13.638+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-05T15:13:13.639+05:30  INFO 17620 --- [jpa-email] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2805 ms
+2025-09-05T15:13:14.030+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-05T15:13:14.128+05:30  INFO 17620 --- [jpa-email] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-05T15:13:14.190+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-05T15:13:14.694+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-05T15:13:14.735+05:30  INFO 17620 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-05T15:13:15.403+05:30  INFO 17620 --- [jpa-email] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@bc4c7f1
+2025-09-05T15:13:15.408+05:30  INFO 17620 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-05T15:13:15.569+05:30  INFO 17620 --- [jpa-email] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.42
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-05T15:13:16.695+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-05T15:13:16.789+05:30  INFO 17620 --- [jpa-email] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:13:17.313+05:30  WARN 17620 --- [jpa-email] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-05T15:13:18.012+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-09-05T15:13:18.098+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-09-05T15:13:18.110+05:30  INFO 17620 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Started JpaEmailApplication in 8.136 seconds (process running for 9.106)
+2025-09-05T15:15:51.034+05:30  INFO 17620 --- [jpa-email] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2025-09-05T15:15:51.049+05:30  INFO 17620 --- [jpa-email] [Thread-5] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-05T15:15:51.074+05:30  INFO 17620 --- [jpa-email] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-05T15:15:51.080+05:30  INFO 17620 --- [jpa-email] [Thread-5] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:15:51.087+05:30  INFO 17620 --- [jpa-email] [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-05T15:15:51.104+05:30  INFO 17620 --- [jpa-email] [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-05T15:15:51.220+05:30  INFO 17620 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Starting JpaEmailApplication using Java 21.0.7 with PID 17620 (C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email\target\classes started by hemanshi.chotaliya in C:\Users\hemanshi.chotaliya\Desktop\TSS\springAssignment\jpa-email)
+2025-09-05T15:15:51.220+05:30  INFO 17620 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-09-05T15:15:51.566+05:30  INFO 17620 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-05T15:15:51.620+05:30  INFO 17620 --- [jpa-email] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 45 ms. Found 2 JPA repository interfaces.
+2025-09-05T15:15:51.852+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-09-05T15:15:51.853+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-05T15:15:51.854+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-05T15:15:51.921+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-05T15:15:51.922+05:30  INFO 17620 --- [jpa-email] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 696 ms
+2025-09-05T15:15:51.995+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-05T15:15:52.004+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-05T15:15:52.029+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-05T15:15:52.031+05:30  INFO 17620 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2025-09-05T15:15:52.084+05:30  INFO 17620 --- [jpa-email] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5019f03f
+2025-09-05T15:15:52.085+05:30  INFO 17620 --- [jpa-email] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2025-09-05T15:15:52.091+05:30  INFO 17620 --- [jpa-email] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 8.0.42
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-05T15:15:52.201+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-05T15:15:52.225+05:30  INFO 17620 --- [jpa-email] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-05T15:15:52.334+05:30  WARN 17620 --- [jpa-email] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-05T15:15:52.486+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-09-05T15:15:52.505+05:30  INFO 17620 --- [jpa-email] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-09-05T15:15:52.514+05:30  INFO 17620 --- [jpa-email] [restartedMain] c.tss.hibernateDemo.JpaEmailApplication  : Started JpaEmailApplication in 1.348 seconds (process running for 163.51)
+2025-09-05T15:15:52.517+05:30  INFO 17620 --- [jpa-email] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2025-09-05T15:17:42.926+05:30  INFO 17620 --- [jpa-email] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-05T15:17:42.930+05:30  INFO 17620 --- [jpa-email] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-05T15:17:42.934+05:30  INFO 17620 --- [jpa-email] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-09-05T15:19:34.154+05:30  WARN 17620 --- [jpa-email] [http-nio-8080-exec-4] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]

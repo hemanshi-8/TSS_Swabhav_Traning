@@ -1,0 +1,33 @@
+package com.tss.config;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.stereotype.Component;
+
+@Component
+public class AppConfig implements ApplicationContextAware {
+
+    private static ApplicationContext context;
+
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) {
+        context = applicationContext;
+    }
+
+    public static <T> T create(Class<T> clazz) {
+
+        try {
+            // 1. Try to get bean from Spring container
+            return context.getBean(clazz);
+
+        } catch (Exception e) {
+            try {
+                // 2. If not a Spring bean, create manually
+                return clazz.getDeclaredConstructor().newInstance();
+
+            } catch (Exception ex) {
+                throw new RuntimeException("Cannot create instance for: " + clazz.getName(), ex);
+            }
+        }
+    }
+}

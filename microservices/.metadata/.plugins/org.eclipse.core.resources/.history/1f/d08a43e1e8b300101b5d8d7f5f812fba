@@ -1,0 +1,11 @@
+package com.tss.employee_service;
+
+import java.util.List;
+import com.tss.employee_dto.EmployeeResponseDto;
+
+public interface EmployeeService {
+    
+    List<EmployeeResponseDto> getAllEmployees();
+    
+    EmployeeResponseDto getEmployeeById(Long id);
+}

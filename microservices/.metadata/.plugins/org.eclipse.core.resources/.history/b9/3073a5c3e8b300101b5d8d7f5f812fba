@@ -1,0 +1,45 @@
+package com.tss.employee_service.impl;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.tss.employee_dto.EmployeeRequestDto;
+import com.tss.employee_dto.EmployeeResponseDto;
+import com.tss.employee_entity.Employee;
+import com.tss.employee_repository.EmployeeRepository;
+import com.tss.employee_service.EmployeeService;
+
+@Service
+public class EmployeeServiceImpl implements EmployeeService {
+
+    @Autowired
+    private EmployeeRepository employeeRepository;
+
+    @Override
+    public List<EmployeeResponseDto> getAllEmployees() {
+        List<Employee> employees = employeeRepository.findAll();
+        return employees.stream()
+                .map(emp -> new EmployeeResponseDto(emp.getId(), emp.getName(), emp.getSalary()))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public EmployeeResponseDto getEmployeeById(Long id) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Employee not found with ID: " + id));
+        return new EmployeeResponseDto(employee.getId(), employee.getName(), employee.getSalary());
+    }
+    
+    @Override
+    public EmployeeResponseDto createEmployee(EmployeeRequestDto requestDto) {
+        Employee employee = new Employee();
+        employee.setName(requestDto.getName());
+        employee.setSalary(requestDto.getSalary());
+
+        Employee saved = employeeRepository.save(employee);
+        return new EmployeeResponseDto(saved.getId(), saved.getName(), saved.getSalary());
+    }
+}

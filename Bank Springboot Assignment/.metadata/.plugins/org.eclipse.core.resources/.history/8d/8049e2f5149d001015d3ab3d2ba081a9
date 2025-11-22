@@ -1,0 +1,32 @@
+package com.tss.bankBackened.service;
+
+import com.tss.bankBackened.dto.DepositRequest;
+import com.tss.bankBackened.dto.TransactionResponse;
+import com.tss.bankBackened.dto.TransferRequest;
+import com.tss.bankBackened.dto.WithdrawalRequest;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public interface ITransactionService {
+    
+    TransactionResponse deposit(DepositRequest depositRequest, String username);
+    
+    TransactionResponse withdraw(WithdrawalRequest withdrawalRequest, String username);
+    
+    TransactionResponse transfer(TransferRequest transferRequest, String username);
+    
+    TransactionResponse selfTransfer(TransferRequest transferRequest, String username);
+    
+    List<TransactionResponse> getTransactionHistory(String accountNumber, String username);
+    
+    TransactionResponse getTransactionByReference(String referenceNumber, String username);
+
+	List<TransactionResponse> getAllTransactions();
+
+	List<TransactionResponse> getTransactionsByDateRange(LocalDate startDate, LocalDate endDate);
+
+	List<TransactionResponse> getTransactionsByAccount(String accountNumber);
+
+	List<TransactionResponse> getTransactionsByCustomer(String customerName);
+}
